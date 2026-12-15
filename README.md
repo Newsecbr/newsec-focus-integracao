@@ -74,7 +74,7 @@ Painéis prontos e peças soltas, com as mesmas cores e regras do painel do Focu
 React 18+ (Next.js, Vite, Remix…).
 
 ```bash
-npm install github:Newsecbr/newsec-focus-integracao#v1.0.0
+npm install github:Newsecbr/newsec-focus-integracao#v1.0.1
 ```
 
 1. Crie no seu servidor a rota que guarda a chave e repassa os pedidos ao Focus — no Next.js, uma

@@ -317,9 +317,11 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.fx-etiqueta-productive { background: color-mix(in srgb, var(--fx-produtivo) 16%, transparent); color: #0f6170; }
-.fx-etiqueta-neutral { background: color-mix(in srgb, var(--fx-neutro) 14%, transparent); color: #2c4568; }
-.fx-etiqueta-unproductive { background: color-mix(in srgb, var(--fx-improdutivo) 16%, transparent); color: #9f2c30; }
+/* Texto da etiqueta = cor da categoria misturada com a cor do texto do tema:
+   escurece em fundo claro e clareia em fundo escuro, legível nos dois. */
+.fx-etiqueta-productive { background: color-mix(in srgb, var(--fx-produtivo) 16%, transparent); color: color-mix(in srgb, var(--fx-produtivo) 55%, var(--fx-texto)); }
+.fx-etiqueta-neutral { background: color-mix(in srgb, var(--fx-neutro) 16%, transparent); color: color-mix(in srgb, var(--fx-neutro) 55%, var(--fx-texto)); }
+.fx-etiqueta-unproductive { background: color-mix(in srgb, var(--fx-improdutivo) 18%, transparent); color: color-mix(in srgb, var(--fx-improdutivo) 55%, var(--fx-texto)); }
 .fx-etiqueta-sem { background: var(--fx-fundo-suave); color: var(--fx-texto-suave); }
 
 .fx-vazio {

@@ -1,6 +1,6 @@
 {
   "name": "@newsec/focus-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Componentes React e funções de servidor para integrar o NewSec Focus a um CRM.",
   "license": "UNLICENSED",
   "type": "module",
