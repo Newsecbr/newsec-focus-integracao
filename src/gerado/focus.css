@@ -1,0 +1,395 @@
+/* GERADO a partir do painel do NewSec Focus (scripts/exportar-pacote-react.mjs). Não edite aqui. */
+/* ============================================================================
+   NewSec Focus — estilos dos componentes (telas embutidas e pacote React).
+
+   Tudo sob a classe .fx e variáveis --fx-*: o CRM troca a cor principal, a
+   fonte e o fundo com uma regra própria (ex.: .fx { --fx-cor: #0a7d4f; }) ou
+   pelo style do elemento. Os padrões ficam em :where(.fx), de especificidade
+   zero, então qualquer regra do CRM vence, carregada antes ou depois desta.
+   As cores da composição do expediente são as mesmas do painel e não mudam
+   com o tema: cor diferente entre telas faz o gestor achar que lê outra coisa.
+   ========================================================================== */
+
+:where(.fx) {
+  --fx-cor: #1b5e8f;
+  --fx-cor-suave: color-mix(in srgb, var(--fx-cor) 12%, transparent);
+  --fx-texto: #12213a;
+  --fx-texto-suave: #5b6b80;
+  --fx-fundo: #ffffff;
+  --fx-fundo-suave: #f3f5f8;
+  --fx-borda: #e2e7ee;
+  --fx-raio: 10px;
+  --fx-fonte: inherit;
+
+  --fx-produtivo: #1f9fb2;
+  --fx-neutro: #3d5f8f;
+  --fx-improdutivo: #e0676b;
+  --fx-sem-classificar: #a9c8e4;
+  --fx-ocioso: #f2c14e;
+  --fx-bloqueado: #a3acb8;
+  --fx-sem-dados: #dde3ea;
+}
+
+.fx {
+  color: var(--fx-texto);
+  font-family: var(--fx-fonte);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.fx *,
+.fx *::before,
+.fx *::after {
+  box-sizing: border-box;
+}
+
+.fx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Bloco ---------------------------------------------------------------- */
+.fx-bloco {
+  background: var(--fx-fundo);
+  border: 1px solid var(--fx-borda);
+  border-radius: var(--fx-raio);
+  padding: 20px;
+}
+.fx-bloco + .fx-bloco {
+  margin-top: 16px;
+}
+.fx-bloco-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.fx-bloco-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fx-bloco-descricao {
+  margin: 2px 0 0;
+  color: var(--fx-texto-suave);
+  font-size: 13px;
+}
+
+/* --- Resumo --------------------------------------------------------------- */
+.fx-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.fx-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--fx-borda);
+  border-radius: var(--fx-raio);
+  background: var(--fx-fundo);
+}
+.fx-indicador-destaque {
+  border-color: color-mix(in srgb, var(--fx-cor) 35%, var(--fx-borda));
+  background: var(--fx-cor-suave);
+}
+.fx-indicador-titulo {
+  color: var(--fx-texto-suave);
+  font-size: 13px;
+}
+.fx-indicador-valor {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.fx-indicador-destaque .fx-indicador-valor {
+  color: var(--fx-cor);
+}
+.fx-indicador-ajuda {
+  color: var(--fx-texto-suave);
+  font-size: 12px;
+}
+
+/* --- Composição do expediente ---------------------------------------------- */
+.fx-barra {
+  display: flex;
+  width: 100%;
+  min-width: 120px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fx-fundo-suave);
+}
+.fx-barra-vazia {
+  opacity: 0.6;
+}
+.fx-fatia {
+  height: 100%;
+}
+.fx-produtivo { background: var(--fx-produtivo); }
+.fx-neutro { background: var(--fx-neutro); }
+.fx-improdutivo { background: var(--fx-improdutivo); }
+.fx-sem-classificar { background: var(--fx-sem-classificar); }
+.fx-ocioso { background: var(--fx-ocioso); }
+.fx-bloqueado { background: var(--fx-bloqueado); }
+.fx-sem-dados {
+  background: repeating-linear-gradient(135deg, var(--fx-sem-dados) 0 4px, #eef1f5 4px 8px);
+}
+
+.fx-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fx-texto-suave);
+  font-size: 12px;
+}
+.fx-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fx-ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* --- Ranking --------------------------------------------------------------- */
+.fx-ranking {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-ranking-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+}
+.fx-ranking-item + .fx-ranking-item {
+  border-top: 1px solid var(--fx-borda);
+}
+.fx-ranking-posicao {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--fx-fundo-suave);
+  color: var(--fx-texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+}
+.fx-ranking-corpo {
+  flex: 1;
+  min-width: 0;
+}
+.fx-ranking-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fx-ranking-nome {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-ranking-valor {
+  font-variant-numeric: tabular-nums;
+}
+.fx-trilho {
+  display: block;
+  height: 6px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fx-fundo-suave);
+}
+.fx-trilho-preenchido {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fx-cor);
+}
+.fx-ranking-detalhe {
+  color: var(--fx-texto-suave);
+  font-size: 12px;
+}
+
+/* --- Gráfico --------------------------------------------------------------- */
+.fx-grafico {
+  margin: 0;
+}
+.fx-grafico svg {
+  display: block;
+  width: 100%;
+  height: 200px;
+  overflow: visible;
+}
+.fx-grafico-grade {
+  stroke: var(--fx-borda);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.fx-grafico-eixo {
+  fill: var(--fx-texto-suave);
+  font-size: 11px;
+}
+.fx-grafico-linha {
+  fill: none;
+  stroke: var(--fx-cor);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.fx-grafico-ponto {
+  fill: var(--fx-fundo);
+  stroke: var(--fx-cor);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* --- Tabela ---------------------------------------------------------------- */
+.fx-tabela-moldura {
+  overflow-x: auto;
+}
+.fx-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.fx-tabela th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--fx-borda);
+  color: var(--fx-texto-suave);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+.fx-tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fx-borda);
+  vertical-align: middle;
+}
+.fx-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+.fx-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fx-celula-barra {
+  width: 28%;
+  min-width: 140px;
+}
+.fx-nome {
+  display: block;
+  font-weight: 500;
+}
+.fx-sub {
+  display: block;
+  color: var(--fx-texto-suave);
+  font-size: 12px;
+}
+.fx-aproximado {
+  margin-left: 4px;
+  color: var(--fx-texto-suave);
+  cursor: help;
+}
+.fx-etiqueta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.fx-etiqueta-productive { background: color-mix(in srgb, var(--fx-produtivo) 16%, transparent); color: #0f6170; }
+.fx-etiqueta-neutral { background: color-mix(in srgb, var(--fx-neutro) 14%, transparent); color: #2c4568; }
+.fx-etiqueta-unproductive { background: color-mix(in srgb, var(--fx-improdutivo) 16%, transparent); color: #9f2c30; }
+.fx-etiqueta-sem { background: var(--fx-fundo-suave); color: var(--fx-texto-suave); }
+
+.fx-vazio {
+  margin: 0;
+  padding: 24px 12px;
+  color: var(--fx-texto-suave);
+  text-align: center;
+}
+
+/* Celular: cada linha vira um cartão, com o rótulo antes de cada valor. */
+@media (max-width: 640px) {
+  .fx-bloco {
+    padding: 16px;
+  }
+  .fx-tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .fx-tabela,
+  .fx-tabela tbody,
+  .fx-tabela tr,
+  .fx-tabela td {
+    display: block;
+    width: 100%;
+  }
+  .fx-tabela tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--fx-borda);
+  }
+  .fx-tabela tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .fx-tabela td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+  }
+  .fx-tabela td::before {
+    content: attr(data-rotulo);
+    flex: none;
+    color: var(--fx-texto-suave);
+    font-size: 12px;
+  }
+  .fx-tabela td:first-child {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .fx-tabela td:first-child::before {
+    content: none;
+  }
+  .fx-celula-barra {
+    min-width: 0;
+  }
+  .fx-celula-barra .fx-barra {
+    max-width: 60%;
+  }
+  .fx-indicador-valor {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-trilho-preenchido,
+  .fx-fatia {
+    transition: width 0.3s ease-out;
+  }
+}
